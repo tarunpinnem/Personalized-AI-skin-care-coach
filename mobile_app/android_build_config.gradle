@@ -1,0 +1,31 @@
+// ADD THESE CONFIGURATIONS to your build.gradle after flutter create
+
+android {
+    compileSdkVersion 34
+    
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    
+    defaultConfig {
+        applicationId "com.skincarecoach.app"  // Change this to your app ID
+        minSdkVersion 21  // Required for Firebase and ML Kit
+        targetSdkVersion 34
+        versionCode 1
+        versionName "1.0.0"
+        multiDexEnabled true
+    }
+    
+    buildTypes {
+        release {
+            signingConfig signingConfigs.debug
+        }
+    }
+}
+
+dependencies {
+    implementation 'com.google.android.gms:play-services-mlkit-text-recognition:19.0.0'
+    implementation 'androidx.multidex:multidex:2.0.1'
+}
+
